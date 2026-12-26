@@ -1,0 +1,44 @@
+
+
+{% extends 'base_site.html' %}
+{% load static %}
+
+
+{% block content %}
+    <!-- Begin Page Content -->
+    <div class="container-fluid">
+
+        <!-- Page Heading -->
+        <div class="d-sm-flex align-items-center justify-content-between mb-4 mt-4">
+        <h1 class="h3 mb-0 text-gray-800">Profile</h1>
+        </div>          
+
+        <!-- Main Content Here -->
+        <div class="row">
+          <div class="col-lg-2"></div>
+          <div class="col-lg-3 my-5">
+                  {% if user.profile.profile_image %}
+            <img src="{{user.profile.profile_image.url}}" class="rounded float-right" height="300px" width="300px">
+            {% else %}
+    <img  alt="">
+{% endif %}
+          </div>
+          <div class="card o-hidden border-0 shadow-lg my-5 col-lg-5">
+            <div class="card-body">
+                <h2>{{user.first_name}} {{user.last_name}}</h2>
+                <p><strong>Nom d'utilisateur:</strong> {{ request.user.username }}</p>
+                <p><strong>Prénom :</strong> {{ request.user.first_name }}</p>
+                <p><strong>Nom :</strong> {{ request.user.last_name }}</p>
+                <p><strong>Email :</strong> {{ request.user.email }}</p>
+                <p><strong>Phone Number: </strong> {{user.profile.phone_number}} </p>
+                <a href="{% url 'espace-crm' %}" class="btn btn-sm btn-primary shadow-sm">Retour</a>
+                <a href="{% url 'profile-update' pk=user.pk  %}" class="btn btn-sm btn-primary shadow-sm">Edditer Profile</a>
+            </div>
+          </div>
+        </div>
+        
+        
+        
+    </div>
+    <!-- /.container-fluid -->
+{% endblock content %}

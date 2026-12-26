@@ -1,0 +1,63 @@
+{% extends "crm/base_site.html" %}
+
+{% block title %} Plain Page {% endblock title %}
+
+{% block stylesheets %}
+  {{ block.super }}
+{% endblock stylesheets %}
+
+{% block content %}
+    <div class="right_col" role="main">
+      <div class="">
+        <div class="page-title">
+          <div class="title_left">
+            <h3>GESTION RELATION CLIENT</h3>
+          </div>          
+        </div>
+        <div class="clearfix"></div>
+        <div class="row">
+          <div class="col-md-8 col-sm-12 col-xs-12">
+            <div class="x_panel">
+              <div class="x_title">                
+                <h2>Editer Prospect</h2>
+                <ul class="nav navbar-right panel_toolbox">
+                  <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+                  </li>                  
+                </ul>
+                <div class="clearfix"></div>
+              </div>
+              <div class="x_content">
+                <h1 class="my-4">{% if request.path == '/crm/prospect/new/' %} Nouveau Prospect {% else %} Editer - {% endif %}
+                    {% if request.path != '/crm/prospect/new/' %}<small>{{ partenaire.nom_par }}</small>{% endif %}
+                </h1>
+                <div class="row">
+                    <div class="col-12">
+                      <form method="POST" enctype="multipart/form-data">                          
+                          {% csrf_token %}
+                          <table class="table table-condensed table-stripped ">
+                            {% for field in form %}                                                              
+                              <tr>
+                                <td style="background-color:#EEE;width:25%;text-align:right;"> {{ field.label_tag }}</td>
+                                <td>
+                                  {{ field }}
+                                  <span style="color:red">{{ field.errors }}</span>
+                                </td>  
+                              </tr>
+                            {% endfor %}
+                          </table>  
+                          <input type="submit" value="Sauver" class="btn btn-success"/>
+                          <a href="{% url 'prospect_list' %}"><button type="button" class="btn btn-primary">Retour</button></a>
+                      </form>
+                    </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+{% endblock content %}
+
+{% block javascripts %}
+  {{ block.super }}
+{% endblock javascripts %}#

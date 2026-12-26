@@ -1,0 +1,78 @@
+{% extends "crm/base_site.html" %}
+
+{% block title %} Plain Page {% endblock title %}
+
+{% block stylesheets %}
+  {{ block.super }}
+
+<style type="text/css">
+  .libelle {
+    background-color:#EEE;
+    width:20%;
+    text-align:right;
+    font-weight: 600;
+  }
+</style>
+   
+{% endblock stylesheets %}
+
+{% block content %}
+  <div class="right_col" role="main">
+    <div class="">
+      <div class="page-title">
+        <div class="title_left">
+        <h3>GESTION RELATION CLIENT</h3>
+        </div>
+        
+        </div>
+      </div>
+      <!-- ---------------------------------------------------------------------------------- -->
+      <div class="clearfix"></div>
+      <div class="row">
+        <div class="col-md-8 col-sm-12 col-xs-12">
+          <div class="x_panel">
+            <div class="x_title">
+              <h2>Detail Opportunité</h2>
+              <ul class="nav navbar-right panel_toolbox">
+                <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a></li>
+              </ul>
+              <div class="clearfix"></div>
+            </div>
+            <div class="x_content">
+              <h1 >Détail - <small>{{ object.nom_opr }}</small> </h1>            
+              <table class="table table-condensed table-stripped">
+                <tr><td class="libelle">#</td><td> {{ object.id }}</td></tr>
+                <tr><td class="libelle">COMMERCIAL</td><td> {{ object.othor.first_name }} {{ object.othor.last_name }}</td></tr>
+                <tr><td class="libelle">SUJET</td><td> {{ object.nom_opr }}</td></tr>                
+                <tr><td class="libelle">DESCRIPTION</td><td> {{ object.desc_opr }}</td></tr>
+                <tr><td class="libelle">ORIGINE</td><td> {{ object.get_org_opr_display }}</td></tr>
+                <tr><td class="libelle">CONTACT</td><td> {{ object.cont_opr }}</td></tr>
+                <tr><td class="libelle">CLIENT</td><td> {{ object.soc_opr }}</td></tr>
+                <tr><td class="libelle">URGENCE</td><td> {{ object.get_urg_opr_display }}</td></tr>
+                <tr><td class="libelle">ECHEANCE</td><td> {{ object.dateech_opr }}</td></tr>
+                <tr><td class="libelle">BUDGET ESTIME</td><td> {{ object.budest_opr }}</td></tr>
+                <tr><td class="libelle">BUDGET MIN</td><td> {{ object.budmin_opr }}</td></tr>
+                <tr><td class="libelle">BUDGET MAX</td><td> {{ object.budmax_opr }}</td></tr>
+                <tr><td class="libelle">MOTIF PERTE</td><td> {{ object.motif_opr }}</td></tr>
+                <tr><td class="libelle">OBSERVATIONS</td><td> {{ object.obs_opr }}</td></tr>
+                <tr><td class="libelle">ETAT</td><td> {{ object.get_etat_opr_display }}</td></tr>
+                <tr><td class="libelle">DATE CLOTURE</td><td> {{ object.dateclo_opr }}</td></tr>
+              </table>
+            </div>
+            <!-- ---------------------------------------------------------------------------- -->
+            <div class="row top-buffer">
+              <div class="col-12">
+                <a href="{% url 'opportunite_edit' object.id %}"><button type="button" class="btn btn-success">Edit</button></a>
+                <a href="{% url 'opportunite_list' %}"><button type="button" class="btn btn-secondary">Retour</button></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock content %}
+
+{% block javascripts %}
+  {{ block.super }}
+{% endblock javascripts %}

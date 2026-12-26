@@ -1,0 +1,173 @@
+{% extends "crm/base_site.html" %}
+
+{% block title %} Plain Page {% endblock title %}
+
+{% block stylesheets %}
+  {{ block.super }}
+
+  <style type="text/css">
+  .libelle {
+    background-color:#EEE;
+    width:30%;
+    text-align:left;
+    font-size: 1.2em;
+    color: dimgray;
+  }
+</style>
+{% endblock stylesheets %}
+
+{% block content %}
+    <div class="right_col" role="main">
+      <div class="">
+        <div class="title_left">
+          <h3>GESTION RELATION CLIENT</h3>
+          
+        </div>
+        <div class="clearfix"></div>
+        <div class="row">
+          <div class="col-md-12 col-sm-12 col-xs-12">
+            <div class="x_panel">
+              <div class="x_title">
+                <h2>Dashboard Opportunités</h2>
+                <ul class="nav navbar-right panel_toolbox">
+                  <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a></li>                  
+                </ul>
+                <div class="clearfix"></div>
+              </div>
+              <div class="x_content">  
+               <!-- ****************************************************   -->
+
+                <div class="col-md-4 col-sm-4 col-xs-12 profile_details">
+                  <div class="well profile_view">
+                    <div class="col-sm-12">
+                      <h4>{{ opportunite.author.employe.fonc_emp|default:''}}</h4>
+                      <div class="left col-xs-7">
+                        <h2>{{ opportunite.author.first_name }} {{ opportunite.author.last_name }}</h2>
+                        <ul class="list-unstyled">
+                          <li><i class="fa fa-phone"></i>  : {{ opportunite.author.profile.phone_number}}</li>
+                          <li><i class="fa fa-envelope"></i>  : {{ opportunite.author.email }}</li>
+                        </ul>
+                      </div>
+                      <div class="right col-xs-5 text-center">
+                        <img src="{{ opportunite.author.profile.profile_image.url }}" alt="" class="img-circle img-responsive">
+                      </div>
+                    </div>
+                    <div class="col-xs-12 bottom text-center">
+                      <div class="col-xs-12 col-sm-6 emphasis">
+                         <p class="ratings">
+                          <a>3.0 &nbsp</a>
+                          <a href="#"><span class="fa fa-star"></span></a>
+                          <a href="#"><span class="fa fa-star"></span></a>
+                          <a href="#"><span class="fa fa-star"></span></a>
+                          <a href="#"><span class="fa fa-star-o"></span></a>
+                          <a href="#"><span class="fa fa-star-o"></span></a>
+                        </p> 
+                      </div>
+                      <div class="col-xs-12 col-sm-6 emphasis">
+                        <button type="button" class="btn btn-success btn-xs"> <i class="fa fa-user">
+                          </i> <i class="fa fa-comments-o"></i> </button>
+                        <a href="{% url 'profiledashboard' pk=request.user.pk %}"  type="button" class="btn btn-primary btn-xs">
+                          <i  class="fa fa-user"> </i> &nbsp&nbsp Profile
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- ------------------------------------------   -->
+                <div class="col-md-4 col-sm-12 col-xs-12">
+                  <div class="x_panel">
+                    <div class="x_title">
+                      <span style="font-size:1.7em;color:#4AC5CA ;">Opportunité : {{ opportunite.nom_opr }} </span>                      
+                      <ul class="nav navbar-right panel_toolbox">
+                        <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a></li>
+                      </ul>
+                      <div class="clearfix"></div>
+                    </div>
+                    <div class="x_content">
+                      <table class="table table-condensed table-stripped">
+                        <tr><td class="libelle">#</td><td> {{ opportunite.id }}</td></tr>
+                        <tr><td class="libelle">Description</td><td> {{ opportunite.desc_opr }}</td></tr>
+                        <tr><td class="libelle">Origine</td><td> {{ opportunite.get_org_opr_display }}</td></tr>
+                        <tr><td class="libelle">Contact</td><td> {{ opportunite.cont_opr }}</td></tr>
+                        <tr><td class="libelle">Prospect / Client</td><td> {{ opportunite.soc_opr }}</td></tr>
+                        <tr><td class="libelle">Urgence</td><td> {{ opportunite.get_urg_opr_display }}</td></tr>
+                        <tr><td class="libelle">Echéance</td><td> {{ opportunite.dateech_opr }}</td></tr>
+                        <tr><td class="libelle">Budget estimé</td><td> {{ opportunite.budest_opr }}</td></tr>
+                        
+                        <tr><td class="libelle">Prediction</td><td> {{ opportunite.prediction }}</td></tr>
+                        <tr><td class="libelle">Etat</td>
+
+                          <td>  
+                            {% if opportunite.etat_opr == 'NO' %}     <span style="font-size:0.85em;color:#333" class="label label-info">   
+                              {% elif opportunite.etat_opr == 'QA' %} <span style="font-size:0.85em;color:#333" class="label label-warning">
+                              {% elif opportunite.etat_opr == 'PR' %} <span style="font-size:0.85em;color:#FFF" class="label label-primary">
+                              {% elif opportunite.etat_opr == 'GA' %} <span style="font-size:0.85em;color:#333" class="label label-success">
+                              {% elif opportunite.etat_opr == 'PE' %} <span style="font-size:0.85em;color:#333" class="label label-danger">
+                            {% endif %}
+                            {{ opportunite.get_etat_opr_display }} </span>
+                          </td>
+                        </tr>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+                <!-- ------------------------------------------   -->
+                <div class="col-md-4 col-sm-12 col-xs-12">
+                  <div class="x_panel">
+                    <div class="x_title">
+                      <h2 style="color:#F07325">Activités ...</h2>
+                      <ul class="nav navbar-right panel_toolbox">
+                        <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+                        </li>
+                      </ul>
+                      <div class="clearfix"></div>
+                    </div>
+                    <div class="x_content">
+                      <div class="dashboard-widget-content">
+                        <ul class="list-unstyled timeline widget">
+                          {% for act in opportunite.liste_activites %}
+                            <li>
+                              <div class="block">
+                                <div class="block_content">
+                                  <h2 class="title">
+                                    <a> {{ act.tact_act }} </a>
+                                  </h2>
+                                  <div class="byline">
+                                    <span> {{ act.datedeb_act }}</span>                                    
+                                  </div>
+                                    {% if act.etat_act == 'A' %} 
+                                      <span style="font-size:0.85em;color:#333" class="label label-info">   
+                                      {% elif act.etat_act == 'P' %} <span style="font-size:0.85em;color:#333" class="label label-warning">
+                                      {% elif act.etat_act == 'T' %} <span style="font-size:0.85em;color:#FFF" class="label label-primary">                                      
+                                    {% endif %}
+                                    {{ act.get_etat_act_display }} </span>
+                                  <p class="excerpt"> {{ act.obj_act }} <a href="{% url 'activite_view' act.id %}">&nbsp&nbsp&nbsp&nbsp Détail...</a></p>
+                                </div>
+                              </div>
+                            </li>
+                          {% endfor %}   
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>           
+                <!-- ----------------------------------------- ROW -->
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <a href="{% url 'opportunite_list' %}"><button type="button" class="btn btn-primary">Retour</button></a>
+        </div>
+      </div>
+    </div>
+{% endblock content %}
+
+{% block javascripts %}
+  {{ block.super }}
+{% endblock javascripts %}
+
+
+
+

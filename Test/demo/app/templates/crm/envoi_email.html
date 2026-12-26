@@ -1,0 +1,55 @@
+{% extends "crm/base_site.html" %}
+
+{% block title %} Envoyer un Email {% endblock title %}
+
+{% block stylesheets %}
+  {{ block.super }}
+  <style>
+    .custom-form {
+      margin-left: 400px; /* Ajustez la marge selon vos besoins */
+    }
+  </style>
+{% endblock stylesheets %}
+
+{% block content %}
+<div class="container">
+  <div class="row">
+    <div class="col-md-6 custom-form"> <!-- Ajoutez la classe personnalisée ici -->
+      <div class="card">
+        <div class="card-header"></div>
+
+        <div class="card-body">
+          <!-- Formulaire pour l'envoi d'e-mail -->
+          <form method="post" enctype="multipart/form-data" >
+            {% csrf_token %}
+            <div class="form-group">
+        <label for="destinataire">Destinataire</label>
+        <input type="email" class="form-control" id="destinataire" name="destinataire" value="{{ opportunite.cont_opr.email_cont }}" required>
+    </div>
+    <div class="form-group">
+        <label for="sujet">Sujet</label>
+        <input type="text" class="form-control" id="sujet" name="sujet" required>
+    </div>
+    <div class="form-group">
+        <label for="message">Message</label>
+        <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+    </div>
+        <div class="form-group">
+        <label for="fichier">Fichier (optionnel)</label>
+        <input type="file" class="form-control-file" id="fichier" name="fichier">
+</div>
+              <div class="row">
+              <div class="col-md-6">
+                <input type="submit" value="Envoyer" class="btn btn-success"/> <!-- Bouton Envoyer -->
+              </div>
+              <div class="col-md-6 text-right">
+                <a href="{% url 'opportunite_list' %}" class="btn btn-secondary">Retour</a> <!-- Bouton de retour -->
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

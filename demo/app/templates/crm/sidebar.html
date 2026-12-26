@@ -1,0 +1,158 @@
+{% load static %}
+{% load app_extras %}
+
+<style type="text/css">
+
+.menu_section  {
+    margin: 1px
+}
+.menu_section  ul,li {
+    margin-bottom: -1px;
+    margin-top: -1px;
+
+}
+.menu_section  li {
+    padding-left: 10px;
+    font-size: 1.15em;
+}
+.menu_section  h3 {
+    color: #1BD0C7;
+    text-transform: uppercase;
+    font-size: 1.1em;
+    margin-top: 0.5px;
+    padding-bottom: 0.5px;
+    padding-top: 0.5px;
+}
+.imgmenu {
+  padding-right:10px;
+  padding-bottom: 1px;
+}
+</style>
+<script src="https://example.com/fontawesome/v6.4.0/js/all.js" data-auto-replace-svg="nest"></script>
+
+<div class="left_col scroll-view">
+  <div class="navbar nav_title" style="border: 0;">
+    <a class="site_title"><img src="{% static 'images/logo1.png' %}" width=30 alt="..." > <span> KLEOS - ERP</span></a>
+  </div>
+
+  <div class="clearfix"></div>
+
+  <!-- menu profile quick info -->
+  <div class="profile clearfix">
+    <div class="profile_pic">
+                      {% if user.profile.profile_image %}
+      <img src="{{ user.profile.profile_image.url }}" alt="..." class="img-circle profile_img">
+      {% else %}
+    <img  alt="">
+{% endif %}
+    </div>
+    <div class="profile_info">
+      <span>Bonjour,{{ request.user.username }} </span>
+      <h2>{{ request.user.first_name }} {{ request.user.last_name }}</h2>
+    </div>
+  </div>
+  <!-- /menu profile quick info -->
+  <br/>
+
+  <!-- sidebar menu -->
+  <!-- ----------------------------------------------------------------------------------------------------------------------- -->
+  <div id="sidebar-menu" class="main_menu_side hidden-print main_menu">
+    <!-- -------------------------- -->     
+    {% if request.user|has_group:"Manager" == True  or request.user|has_access:"PAR" == True %}   
+    <div class="menu_section">
+      <h3>PARAMETRES</h3>
+      <ul class="nav side-menu">
+        <li><a ><i class="fa fa-cog "></i>Gestion Paramètres </a></li>
+      </ul>
+    </div> 
+    {% endif %}
+    <!-- ------------------------------------- -->
+    {% if request.user|has_group:"Manager" == True  or request.user|has_access:"CPT" == True %}
+    <div class="menu_section">
+      <h3>COMPTABILITÉ</h3>
+      <ul class="nav side-menu">
+        <li><a ><i class="fa fa-calculator"></i> Gestion Comptabilité </a></li>
+      </ul>
+    </div> 
+    {% endif %}
+    <!-- -------------------------- -->
+    {% if request.user|has_group:"Manager" == True  or request.user|has_access:"CRM" == True %}
+    <div class="menu_section">
+      <h3>CRM</h3>
+      <ul class="nav side-menu">
+        <li><a href="{% url 'espace-crm' %}"><i class="fa fa-hand-o-up"></i> Gestion Relation Client </a></li>
+      </ul>
+    </div> 
+    {% endif %}
+    <!-- -------------------------- -->
+      <div class="menu_section">
+        <h3>G.R. HUMAINES</h3>
+        <ul class="nav side-menu">
+           <li><a ><i class="fa fa-users"></i> Gestion RH</a></li>
+        </ul>      
+      </div> 
+    <!-- -------------------------- -->
+    {% if request.user|has_group:"Manager" == True  or request.user|has_access:"MAR" == True %}
+    <div class="menu_section">
+      <h3>MARCHÉS</h3>
+      <ul class="nav side-menu">
+         <li><a><i class="fa fa-calendar"></i> Gestion Cautions</a></li>
+      </ul>      
+    </div> 
+    {% endif %}  
+    <!-- -------------------------- -->
+    {% if request.user|has_group:"Manager" == True  or request.user|has_access:"STK" == True %}
+    <div class="menu_section">
+      <h3>STOCKS</h3>
+      <ul class="nav side-menu">
+         <li><a ><i class="fa fa-cube"></i> Gestion Stocks</a></li>
+      </ul>      
+    </div> 
+    {% endif %} 
+   <!-- --------------------------- -->
+    <div class="menu_section">
+      <h3>ACHATS</h3> 
+      <ul class="nav side-menu">
+         <li><a><i class="fa fa-shopping-basket"></i> Gestion Achats</a></li>
+      </ul>      
+    </div> 
+  <!-- --------------------------- -->
+  {% if request.user|has_group:"Manager" == True  or request.user|has_access:"VEN" == True %}
+    <div class="menu_section">
+      <h3>VENTES</h3>
+      <ul class="nav side-menu">
+         <li><a><i class="fa fa-shopping-cart"></i> Gestion Ventes</a></li>
+      </ul>      
+    </div>  
+  {% endif %} 
+  <!-- --------------------------- -->
+  {% if request.user|has_group:"Manager" == True  or request.user|has_access:"TRE" == True %}
+    <div class="menu_section">
+      <h3>TRÉSORERIE</h3>
+      <ul class="nav side-menu">
+         <li><a ><i class="fa fa-money"></i> Gestion Trésorerie</a></li>
+      </ul>      
+    </div> 
+    {% endif %}
+   <!-- --------------------------- -->
+   {% if request.user|has_group:"Manager" == True  or request.user|has_access:"MG" == True %}
+    <div class="menu_section">
+      <h3>MOYENS GÉNÉRAUX</h3>
+      <ul class="nav side-menu">
+         <li><a ><i class="fa fa-car"></i> Gestion Moyens Généraux </a></li>
+      </ul>      
+    </div>  
+    {% endif %} 
+    <!-- -------------------------- -->
+    {% if request.user|has_group:"Manager" == True  or request.user|has_access:"IMP" == True %}
+    <div class="menu_section">
+      <h3>IMPORTATIONS</h3>
+      <ul class="nav side-menu">
+         <li><a ><i class="fa fa-upload"></i> Importation des données</a></li>
+      </ul>      
+    </div>  
+    {% endif %}
+    <!-- -------------------------- -->
+  </div> 
+</div>
+

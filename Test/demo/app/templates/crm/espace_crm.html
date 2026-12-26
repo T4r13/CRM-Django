@@ -1,0 +1,151 @@
+{% extends "crm/base_site.html" %}
+{% load static %}
+
+{% block title %} Plain Page {% endblock title %}
+
+{% block stylesheets %}
+  {{ block.super }}
+
+ 	<style type="text/css"> 
+		.card {
+	    /*display: flex;*/
+	    padding: 1rem ;
+	    border-radius: 0.5rem;
+	    margin: 1rem;
+	    cursor: pointer;
+	    width: 150px;
+	    text-align: center;
+		}
+		.card:hover {
+	    background: #EFEFEF;
+	    color: white;
+		}
+
+		.titre {
+	    color: #999;
+	    font-size: 1.5em;
+	    font-weight: 400px;
+	    font-variant-caps: small-caps;
+	    text-align: center;
+		}
+		.image {
+			margin:10px ;
+		}
+  	</style>
+
+{% endblock stylesheets %}
+
+{% block content %}
+    <div class="right_col" role="main">
+      <div class="">
+        <div class="title_left">
+        	<h3>GESTION RELATION CLIENT</h3>
+        </div>
+
+        <div class="clearfix"></div>
+
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="x_panel">
+              <div class="x_title">
+                <h2>Espace CRM</h2>
+                <ul class="nav navbar-right panel_toolbox">
+                  <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+                  </li>                  
+                </ul>
+                <div class="clearfix"></div>
+            	</div>
+	            <div class="x_content">
+								<div class="container">
+									<!-- ------------------------------------------------------- -->
+ 					    		<div class="col-lg-2 col-md-2 col-sm-6 col-xs-6">
+					        	<a href="{% url 'contact_list' %}">
+					        		<div class="card">
+						            <div class="image"><img src="{% static 'images/espace/contact.png' %}" width=70 alt="..." ></div>
+						            <div class="titre">Contacts</div>
+						          </div>  
+						        </a>    
+						      </div>
+									<!-- ------------------------------------------------------- -->
+									<div class="col-lg-2 col-md-2 col-sm-6 col-xs-6">
+					        	<a href="{% url 'prospect_list' %}">
+					        		<div class="card">
+						            <div class="image"><img src="{% static 'images/espace/prospect.png' %}" width=70 alt="..." ></div>
+						            <div class="titre">Prospects</div>
+						          </div>  
+						        </a>    
+						      </div>
+									<!-- ------------------------------------------------------- -->
+									<div class="col-lg-2 col-md-2 col-sm-6 col-xs-6">
+					        	<a >
+					        		<div class="card">
+						            <div class="image"><img src="{% static 'images/espace/pservices.png' %}" width=70 alt="..." ></div>
+						            <div class="titre">Produits/Services</div>
+						          </div>  
+						        </a>    
+						      </div>
+						      <!-- ------------------------------------------------------- -->
+					    		<div class="col-lg-2 col-md-2 col-sm-6 col-xs-6">
+					        	<a href="{% url 'typeactivite_list' %}">
+					        		<div class="card">
+						            <div class="image"><img src="{% static 'images/espace/categorie.png' %}" width=70 alt="..." ></div>
+						            <div class="titre">Types Activités</div>
+						          </div>  
+						        </a>    
+						      </div>
+						      <!-- ------------------------------------------------------- -->
+					    		<!-- <div class="col-lg-2 col-md-2 col-sm-6 col-xs-6">
+					        	<a href="{% url 'activite_list' %}">
+					        		<div class="card">
+						            <div class="image"><img src="{% static 'images/espace/activite.png' %}" width=70 alt="..." ></div>
+						            <div class="titre"> Activités</div>
+						          </div>  
+						        </a>    
+						      </div> -->
+						      <!-- ------------------------------------------------------- -->
+					    		<div class="col-lg-2 col-md-2 col-sm-6 col-xs-6">
+					        	<a href="{% url 'opportunite_list' %}">
+					        		<div class="card">
+						            <div class="image"><img src="{% static 'images/espace/opportunite.png' %}" width=70 alt="..." ></div>
+						            <div class="titre">Opportunités</div>
+						          </div>  
+						        </a>    
+						      </div>
+						      <!-- ------------------------------------------------------- -->
+					    		<div class="col-lg-2 col-md-2 col-sm-6 col-xs-6">
+					        	<a>
+					        		<div class="card">
+						            <div class="image"><img src="{% static 'images/espace/devis_four.png' %}" width=70 alt="..." ></div>
+						            <div class="titre">Devis Fournisseur</div>
+						          </div>  
+						        </a>    
+						      </div>
+						      <!-- ----------------------------------------------------- -->
+						      <div class="col-lg-2 col-md-4 col-sm-6 col-xs-6">
+					        	<a >
+					        		<div class="card">
+						            <div class="image"><img src="{% static 'images/espace/devisclients.png' %}" width=70 alt="..." ></div>
+						            <div class="titre">Devis Clients</div>
+						          </div>  
+						        </a>    
+						      </div>
+					    		<!-- ------------------------------------------------------- -->
+
+								</div>
+								</div>
+	            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+{% endblock content %}
+
+{% block javascripts %}
+  {{ block.super }}
+{% endblock javascripts %}
+
+
+
+
+

@@ -1,0 +1,71 @@
+{% extends "crm/base_site.html" %}
+
+{% block title %} Plain Page {% endblock title %}
+
+{% block stylesheets %}
+  {{ block.super }}
+
+<style type="text/css">
+  .libelle {
+    background-color:#EEE;
+    width:20%;
+    text-align:right;
+    font-weight: 600;
+  }
+</style>
+   
+{% endblock stylesheets %}
+
+{% block content %}
+  <div class="right_col" role="main">
+    <div class="">
+      <div class="page-title">
+        <div class="title_left"><h3>GESTION RELATION CLIENT</h3></div>        
+      </div>
+      <!-- ---------------------------------------------------------------------------------- -->
+      <div class="clearfix"></div>
+      <div class="row">
+        <div class="col-md-8 col-sm-12 col-xs-12">
+          <div class="x_panel">
+            <div class="x_title">
+              <h2>Détail Activité</h2>
+              <ul class="nav navbar-right panel_toolbox">
+                <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a></li>
+              </ul>
+              <div class="clearfix"></div>
+            </div>
+            <div class="x_content">
+              <h1 >Détail - <small>{{ object.obj_act }}</small> </h1>            
+              <table class="table table-condensed table-stripped">
+                <tr><td class="libelle">#</td><td> {{ object.id }}</td></tr>
+                <tr><td class="libelle">COMMERCIAL</td><td>  {{ object.opr_act.author.first_name }} {{ object.opr_act.author.last_name }}</td></tr>
+                <tr><td class="libelle">TYPE</td><td> {{ object.tact_act }}</td></tr> 
+                <tr><td class="libelle">OPPORTUNITE</td><td> {{ object.opr_act }}</td></tr> 
+                <tr><td class="libelle">OBJET</td><td> {{ object.obj_act }}</td></tr>
+                <tr><td class="libelle">DATE DEBUT</td><td> {{ object.datedeb_act }}</td></tr>
+                <tr><td class="libelle">DATE FIN</td><td> {{ object.datefin_act }}</td></tr>
+                <tr><td class="libelle">HEURE DEBUT</td><td> {{ object.heuredeb_act }}</td></tr>
+                <tr><td class="libelle">HEURE FIN</td><td> {{ object.heurefin_act }}</td></tr>
+                <tr><td class="libelle">NB. JOURS</td><td> {{ object.nbj_act }}</td></tr>
+                <tr><td class="libelle">LIEU</td><td> {{ object.lieu_act }}</td></tr>
+                <tr><td class="libelle">DOCUMENT</td><td> {{ object.doc_act }}</td></tr>
+                <tr><td class="libelle">ETAT</td><td> {{ object.get_etat_act_display }}</td></tr>
+              </table>
+            </div>
+            <!-- ---------------------------------------------------------------------------- -->
+            <div class="row top-buffer">
+              <div class="col-12">
+                <!-- <a href="{% url 'activite_edit' object.id %}"><button type="button" class="btn btn-success">Edit</button></a> -->
+                <a href="{% url 'dashboard_opportunite' pk=object.opr_act.id %}"><button type="button" class="btn btn-secondary">Retour</button></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock content %}
+
+{% block javascripts %}
+  {{ block.super }}
+{% endblock javascripts %}
